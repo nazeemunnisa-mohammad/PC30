@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: SimpleTextFormFieldExample()));
+}
+
+class SimpleTextFormFieldExample extends StatefulWidget {
+  @override
+  _SimpleTextFormFieldExampleState createState() =>
+      _SimpleTextFormFieldExampleState();
+}
+
+class _SimpleTextFormFieldExampleState
+    extends State<SimpleTextFormFieldExample> {
+  final _formKey = GlobalKey<FormState>();
+  String userInput = '';
+
+  void _submit() {
+    if (_formKey.currentState!.validate()) {
+      _formKey.currentState!.save();
+      // Display or use the saved input
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("User Input: $userInput")),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Simple TextFormField Example")),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              TextFormField(
+                decoration: InputDecoration(labelText: 'Enter your text'),
+                validator: (value) =>
+                    value!.isEmpty ? 'Please enter some text' : null,
+                onSaved: (value) => userInput = value!,
+              ),
+              SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: _submit,
+                child: Text("Submit"),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
